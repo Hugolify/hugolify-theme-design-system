@@ -22,6 +22,9 @@ import './vendors/custom';
 {{ if $params.form.ajax }}
   import './features/form';
 {{ end }}
+{{ if $params.form.file.max_size }}
+  import './features/form-max-size';
+{{ end }}
 {{ if $params.map }}
   import './features/map';
 {{ end }}
