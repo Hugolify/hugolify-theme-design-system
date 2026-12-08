@@ -6,4 +6,13 @@
       text-decoration: none !important;
     }
   }
+
+  /* Leaflet sizes a popup by laying its content out on one line (white-space:
+     nowrap on .leaflet-popup-content), then fixes that width. The reset gives
+     every p text-wrap: pretty, which brings wrapping back inside the popup:
+     measured at the width of its longest word, a popup of places or markers
+     came out one word per line. */
+  .leaflet-popup-content * {
+    text-wrap-mode: inherit;
+  }
 }
