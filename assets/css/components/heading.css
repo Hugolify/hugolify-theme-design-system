@@ -48,6 +48,12 @@
       flex: 0 0 100%;
       max-width: none;
     }
+    /* Under a hero holding the h1, the title of the list is an h2: it keeps
+       the look of the h1 it stands for */
+    h2 {
+      --font-size-heading: var(--font-size-heading-01);
+    }
+    /* The button keeps to the right, next to the title or alone */
     .btn-filter {
       margin-inline-start: auto;
     }
