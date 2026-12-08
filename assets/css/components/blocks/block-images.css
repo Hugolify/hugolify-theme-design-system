@@ -14,10 +14,6 @@
  */
 @layer components {
   .block-images {
-    figure,
-    .screenshot {
-      margin: 0;
-    }
     img {
       width: 100%;
     }
