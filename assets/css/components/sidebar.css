@@ -18,7 +18,11 @@
       flex-grow: 1;
     }
 
-    .btn {
+    /* A button keeps its own width, and so does a dropdown (the share
+       button): a flex item of the column, stretched across it, it would hang
+       its menu from the far edge of the column instead of from its button */
+    .btn,
+    > .dropdown {
       align-self: start;
     }
 
