@@ -112,9 +112,13 @@
         display: flex;
       }
 
+      /* Aligned on the end of its item, as .dropdown-menu-end does: the
+         insets for an absolute menu, the area for one placed by anchor
+         positioning (css-components dropdown.css), ignored elsewhere */
       .dropdown-menu {
         inset-inline-end: 0;
         inset-inline-start: auto;
+        position-area: block-end span-inline-start;
       }
     }
   }

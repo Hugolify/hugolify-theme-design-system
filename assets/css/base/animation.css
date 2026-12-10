@@ -36,12 +36,17 @@
        specificity as the rule above, so this has to stay after it. */
     [data-anim="block"],
     [data-anim="hero"] {
-      translate: 0 0;
+      translate: none;
     }
 
+    /* At rest, none rather than 0 0: any other translate makes the part the
+       containing block of its fixed descendants, and a dropdown menu inside
+       it (fixed under anchor positioning, css-components dropdown.css) would
+       then turn at the edges of the part, not at those of the screen. The
+       transition still runs, from --anim-distance to none. */
     [data-anim][data-anim-show] {
       opacity: 1;
-      translate: 0 0;
+      translate: none;
     }
   }
 }
