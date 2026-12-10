@@ -18,6 +18,12 @@
  * - Escape to close
  * - Click outside to close
  * - Arrow keys to navigate items
+ *
+ * Placement: the menu opens on the side its CSS gives it (.dropdown-menu-end
+ * or not), and on the other side of its trigger when that one would push it
+ * past an edge of the viewport. Where CSS anchor positioning is supported,
+ * the browser does it (css-components dropdown.css, the menu is fixed);
+ * elsewhere _place() does.
  */
 class Dropdown {
   constructor(trigger) {
@@ -61,6 +67,46 @@ class Dropdown {
     target?.focus();
   }
 
+  _overflow() {
+    const { left, right } = this.menu.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    return { left: Math.max(0, -left), right: Math.max(0, right - width) };
+  }
+
+  /*
+   * Keep the menu on screen. A menu aligned on the end of its trigger
+   * (.dropdown-menu-end, the share button's) runs off the screen when the
+   * trigger sits at the start of the page, and the other way round. The menu
+   * is measured where its CSS puts it; if it overflows one edge, it is pinned
+   * on the other side of the dropdown instead, by physical inline styles that
+   * win over any rule. If it overflows that way too (a menu wider than the
+   * room on both sides), it goes back to the side its CSS gives it.
+   *
+   * Only an absolute menu is moved: a fixed one is placed by the browser
+   * (CSS anchor positioning), and a static one, the sub-list of the main menu
+   * in its panel, stays in the flow.
+   */
+  _place() {
+    const { menu } = this;
+    if (!menu || getComputedStyle(menu).position !== 'absolute') return;
+
+    menu.style.removeProperty('left');
+    menu.style.removeProperty('right');
+
+    const overflow = this._overflow();
+    if (!overflow.left && !overflow.right) return;
+
+    const pinned = overflow.left ? 'left' : 'right';
+    menu.style.setProperty(pinned, '0');
+    menu.style.setProperty(pinned === 'left' ? 'right' : 'left', 'auto');
+
+    const flipped = this._overflow();
+    if (flipped.left || flipped.right) {
+      menu.style.removeProperty('left');
+      menu.style.removeProperty('right');
+    }
+  }
+
   _afterTransition(fn) {
     const duration = this.menu
       ? parseFloat(getComputedStyle(this.menu).transitionDuration) * 1000 || 0
@@ -72,6 +118,7 @@ class Dropdown {
     this.isOpen = true;
     this.trigger.setAttribute('aria-expanded', 'true');
     this.menu?.classList.add('showing');
+    this._place();
     this.trigger.dispatchEvent(new CustomEvent('component:show', { bubbles: true }));
 
     void this.menu?.offsetHeight; // force reflow for CSS transition
