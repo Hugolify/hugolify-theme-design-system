@@ -35,6 +35,13 @@
           inset-block-start: 100%;
         }
       }
+      /* Without style queries (Firefox before 151) the block above is
+         ignored: the markup tells the same thing, see the selector under
+         the pushes below. Keep the two in step. */
+      .carousel[style*="--perPage"]:not([style="--perPage: 1"]) .splide__pagination {
+        inset-block-end: auto;
+        inset-block-start: 100%;
+      }
     }
 
     .items {
@@ -77,7 +84,15 @@
        it, keeping the share of the push it takes with two to a row.
        Tablet and up only: below that, pushes are always stacked full width.
        The style query reads --push-columns from the push's own parent, which
-       inherits it from the .items or .carousel above. */
+       inherits it from the .items or .carousel above.
+
+       Style queries reach Firefox in 151 only. Before that the query is
+       ignored and the pushes would keep their lone-push look side by side, so
+       the second rule gets there from the markup: a grid is several columns
+       when it carries an .items-N other than .items-1 (a class that only
+       counts at tablet and up, like this rule), a carousel when the template
+       set --perPage inline to anything but 1. Same declarations as the query:
+       keep the two in step. */
     @media (--tablet) {
       .push {
         @container not style(--push-columns: 1) {
@@ -87,6 +102,16 @@
           --push-ratio: var(--push-ratio-double);
           min-height: 100%;
         }
+      }
+      :is(
+        .items:is([class^="items-"], [class*=" items-"]):not(.items-1),
+        .carousel[style*="--perPage"]:not([style="--perPage: 1"])
+      ) .push {
+        --push-content-max-inline-size: 100%;
+        --push-content-padding-block: calc(var(--spacing-fluid-md) * 2 / var(--push-columns));
+        --push-content-padding-inline: calc(var(--spacing-fluid-md) * 2 / var(--push-columns));
+        --push-ratio: var(--push-ratio-double);
+        min-height: 100%;
       }
     }
   }
