@@ -29,12 +29,19 @@
  * autoprefixer takes its browser floors from the module itself
  * (assets/_jsconfig/browserslist, exposed by Hugo as HUGO_FILE_BROWSERSLIST):
  * a project .browserslistrc is ignored and can be deleted.
+ *
+ * browserslist also looks for a browserslist-stats.json in every folder above
+ * the CSS, up to /. Node, run by Hugo with --permission, may not read outside
+ * the project: browserslist before 4.25.2 crashes on that ERR_ACCESS_DENIED.
+ * BROWSERSLIST_ROOT_PATH stops the search at the project root, which is where
+ * PostCSS runs from.
  */
 
 /* eslint-disable no-undef */
 if (process.env.HUGO_FILE_BROWSERSLIST) {
   process.env.BROWSERSLIST_CONFIG ??= process.env.HUGO_FILE_BROWSERSLIST;
 }
+process.env.BROWSERSLIST_ROOT_PATH ??= process.cwd();
 
 module.exports = {
   plugins: [
