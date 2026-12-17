@@ -23,8 +23,10 @@
  * or not), and on the other side of its trigger when that one would push it
  * past an edge of the viewport. Where CSS anchor positioning is supported,
  * the browser does it (css-components dropdown.css, the menu is fixed);
- * elsewhere _place() does.
+ * elsewhere, and inside a containing block (_isContained()), _place() does.
  */
+const ANCHORED = CSS.supports('anchor-scope: all') && CSS.supports('position-try-fallbacks: flip-inline');
+
 class Dropdown {
   constructor(trigger) {
     this.trigger = trigger;
@@ -67,6 +69,33 @@ class Dropdown {
     target?.focus();
   }
 
+  /*
+   * Whether the menu's fixed containing block is something else than the
+   * viewport: an ancestor with a transform, a filter, contain: layout,
+   * will-change… (the list: css-components dropdown.css). An
+   * anchored menu would turn at that ancestor's edges, or be squeezed into
+   * it when it is a strip, such as a header. Measured rather than read from
+   * the ancestors' styles, so no property is missed: a fixed box with inset 0
+   * covers its containing block, and one at the root covers the viewport.
+   * Next to the menu, not inside it: its own transform makes it one too.
+   */
+  _isContained() {
+    const probe = () => {
+      const elm = document.createElement('span');
+      elm.style.cssText = 'position: fixed; inset: 0; visibility: hidden; pointer-events: none;';
+      return elm;
+    };
+    const local = probe();
+    const root = probe();
+    this.menu.after(local);
+    document.documentElement.append(root);
+    const a = local.getBoundingClientRect();
+    const b = root.getBoundingClientRect();
+    local.remove();
+    root.remove();
+    return ['top', 'left', 'width', 'height'].some((side) => Math.abs(a[side] - b[side]) > 1);
+  }
+
   _overflow() {
     const { left, right } = this.menu.getBoundingClientRect();
     const width = document.documentElement.clientWidth;
@@ -83,8 +112,8 @@ class Dropdown {
    * room on both sides), it goes back to the side its CSS gives it.
    *
    * Only an absolute menu is moved: a fixed one is placed by the browser
-   * (CSS anchor positioning), and a static one, the sub-list of the main menu
-   * in its panel, stays in the flow.
+   * (CSS anchor positioning) or by the project's own rules, and a static one,
+   * the sub-list of the main menu in its panel, stays in the flow.
    */
   _place() {
     const { menu } = this;
@@ -117,6 +146,8 @@ class Dropdown {
   show() {
     this.isOpen = true;
     this.trigger.setAttribute('aria-expanded', 'true');
+    // At each opening: a media query can add or remove the containment
+    if (ANCHORED && this.menu) this.menu.classList.toggle('is-contained', this._isContained());
     this.menu?.classList.add('showing');
     this._place();
     this.trigger.dispatchEvent(new CustomEvent('component:show', { bubbles: true }));
