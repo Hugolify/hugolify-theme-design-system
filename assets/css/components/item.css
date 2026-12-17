@@ -10,6 +10,15 @@
  * Prefer ch units so the width tracks the text measure, like --items-min-width.
  */
 @layer components {
+  /* The content is a flex column spaced by --item-gap: a <p> it holds
+     (reference, place, category… added by section modules) would add the
+     paragraph margins on top. :where() keeps this at zero specificity, so
+     any component rule that sets a margin on purpose (.btn, .surtitle)
+     still wins. */
+  :where(.item .content > p) {
+    margin-block: 0;
+  }
+
   .item {
     --media-color-background: var(--item-media-color-background);
     --media-ratio: var(--item-media-ratio);
