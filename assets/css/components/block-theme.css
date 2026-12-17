@@ -66,11 +66,17 @@
     --comparison-item-header-color-text: var(--theme-card-color-text);
     --comparison-list-color-border: var(--color-border);
     --comparison-pricing-sub-color-text: var(--color-text-muted);
+    /* The FAQ sits on the card veil: its own token (--color-background,
+       resolved on :root) would put the block text on the page ground */
+    --details-color-background: var(--theme-card-color-background);
     --details-color-text: var(--color-text);
     --help-color-text: var(--color-text-muted);
     --item-color-background: var(--theme-card-color-background);
     --item-color-border: var(--color-background-surface);
     --item-color-text: var(--theme-card-color-text);
+    /* The metas row of a card shows the card: its token copies
+       --item-color-background as resolved on :root, the page ground */
+    --item-metas-color-background: transparent;
     --item-metas-color-text: var(--color-text-muted);
     --item-title-color: var(--theme-card-title-color);
     --label-color-text: var(--color-text);
@@ -106,6 +112,29 @@
       --color-link: var(--theme-card-color-link);
       --color-link-hover: var(--color-link);
     }
+
+    /* <pre> sits on --color-background-muted, the page's: on the card veil
+       instead, or the block's text colour lands on a pale grey */
+    pre {
+      background-color: var(--theme-card-color-background);
+    }
+  }
+
+  /* Accent and neutral are mid tones. The 70% veil of their text colour
+     (surtitles, help, captions, authors) falls under 4.5:1 there: muted text
+     takes the full text colour. And the cards' veil of the text colour pulls
+     a mid-tone ground towards the text: there the veil follows the ground
+     instead, a black veil on a mid or light ground, a white one on a dark
+     ground (lightness under 0.4, the black accent of a monochrome palette).
+     The calc() pushes the lightness out of range, where oklch() clamps it
+     to 0 or 1. --block-card-color-background still wins. */
+  .block-accent,
+  .block-neutral {
+    --color-text-muted: var(--color-text);
+    --theme-card-color-background: var(
+      --block-card-color-background,
+      oklch(from var(--block-color-background) calc((0.4 - l) * 1000) 0 0 / var(--block-card-opacity))
+    );
   }
 
   /* space out consecutive blocks of the same theme */

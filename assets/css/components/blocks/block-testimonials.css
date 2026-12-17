@@ -45,7 +45,10 @@
       --quote-color-background: var(--theme-card-color-background, var(--color-background-muted));
       --quote-color-text: var(--theme-card-color-text, var(--color-text));
       --quote-cite-color-text: var(--quote-color-text);
-      --quote-author-color-text: oklch(from var(--quote-color-text) l c h / var(--opacity-muted));
+      /* The muted text of the block: 70% of the text colour, the full colour
+         on the mid tones of accent and neutral (components/block-theme.css),
+         where 70% of it falls under 4.5:1 */
+      --quote-author-color-text: var(--color-text-muted);
       --quote-font-style: normal;
       --quote-gap: var(--spacing-lg);
       height: 100%;
