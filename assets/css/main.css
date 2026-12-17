@@ -166,6 +166,14 @@
 
 /* Override Tokens */
 @import 'tokens/theme.css';
+/* Palette (params.palette, hugolify-theme-palettes): the colour tokens,
+   after the theme's and before the site's, so a site still overrides one */
+{{- with site.Params.palette }}
+  {{- if not (resources.Get (printf "css/tokens/palettes/%s.css" .)) }}
+    {{- warnf "params.palette: no palette %q, add hugolify-theme-palettes or check the name" . }}
+  {{- end }}
+@import 'tokens/palettes/{{ . }}.css';
+{{- end }}
 @import 'tokens/site.css';
 
 /* Override CSS */
