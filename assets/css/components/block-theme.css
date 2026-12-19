@@ -92,6 +92,10 @@
     --item-color-background: var(--theme-card-color-background);
     --item-color-border: var(--color-background-surface);
     --item-color-text: var(--theme-card-color-text);
+    /* Item icons: --item-media-icon-color copies --item-title-color as
+       resolved on :root (the page heading colour). */
+    --card-media-icon-color: var(--theme-card-title-color);
+    --item-media-icon-color: var(--theme-card-title-color);
     /* The metas row of a card shows the card: its token copies
        --item-color-background as resolved on :root, the page ground */
     --item-metas-color-background: transparent;
