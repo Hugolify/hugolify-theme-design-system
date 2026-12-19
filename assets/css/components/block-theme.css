@@ -70,6 +70,24 @@
        resolved on :root) would put the block text on the page ground */
     --details-color-background: var(--theme-card-color-background);
     --details-color-text: var(--color-text);
+    /* Carousel arrows and dots: their tokens resolve --color-link and
+       --color-neutral on :root, so a themed block keeps the page colours.
+       The --items-carousel-pagination-* copies (scrollsnap) are resolved on
+       :root too, hence redeclared here. Inactive dots are a veil of the text
+       colour (not --color-text-muted, which accent and neutral raise to full
+       text), so they stay apart from the active one. */
+    --carousel-arrow-color: var(--color-text);
+    --carousel-arrow-color-background: transparent;
+    --carousel-arrow-color-background-hover: var(--color-text);
+    --carousel-arrow-color-border: var(--color-text);
+    --carousel-arrow-color-border-hover: var(--color-text);
+    --carousel-arrow-color-hover: var(--block-color-background);
+    --carousel-pagination-color: color-mix(in oklch, var(--color-text) 40%, transparent);
+    --carousel-pagination-color-active: var(--color-text);
+    --carousel-pagination-color-hover: color-mix(in oklch, var(--color-text) 70%, transparent);
+    --items-carousel-pagination-color: var(--carousel-pagination-color);
+    --items-carousel-pagination-color-active: var(--carousel-pagination-color-active);
+    --items-carousel-pagination-color-hover: var(--carousel-pagination-color-hover);
     --help-color-text: var(--color-text-muted);
     --item-color-background: var(--theme-card-color-background);
     --item-color-border: var(--color-background-surface);
