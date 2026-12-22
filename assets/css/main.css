@@ -25,8 +25,11 @@
 @custom-media --{{ $name }}-expand {{ cond (eq $bp "none") "not all" (printf "(--%s)" $bp) }};
 {{- end }}
 
-/* Base */
+/* Base: the animation rules only with their script (params.animation, see
+   js/main.js) */
+{{- if site.Params.animation }}
 @import 'base/animation.css';
+{{- end }}
 @import 'base/fonts.css';
 
 /* Vendors: like js/main.js, only the libraries the site loads (params.map,

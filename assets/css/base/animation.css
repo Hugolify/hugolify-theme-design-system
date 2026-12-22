@@ -6,8 +6,8 @@
  *
  * js/features/animation.js observes every [data-anim] and sets data-anim-show
  * on it at first intersection. The attribute itself comes from the theme
- * markup, and only when site.Params.animation is true, so with animations off
- * no selector here matches and nothing is ever hidden.
+ * markup, and only when site.Params.animation is true: with animations off,
+ * main.css does not import this file either.
  *
  * Everything sits behind prefers-reduced-motion: no-preference, because the
  * from-state is what hides the content and it must never reach a reader who
