@@ -12,6 +12,10 @@ params:
   # on any Hugo version: see the header of postcss.config.cjs.
   css:
     postcss: "postcss.config.cjs"
+    # Cascade layer in which hugolify-theme imports the third-party stylesheet
+    # it loads itself (CookieConsent), like js/ does for Splide, Leaflet and
+    # Tobii: see "libs vs vendors" in docs/CSS.md
+    libs_layer: libs
 
   # Grid
   column: 

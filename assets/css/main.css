@@ -34,7 +34,11 @@
 
 /* Vendors: like js/main.js, only the libraries the site loads (params.map,
    params.search.enable, params.carousel — hugolify-admin offers the carousel
-   layout only with the latter). */
+   layout only with the latter). CookieConsent is loaded by hugolify-theme,
+   with cookie_banner.enable and cookie_banner.cookieconsent.enable. */
+{{- if and site.Params.cookie_banner.enable site.Params.cookie_banner.cookieconsent.enable }}
+@import 'vendors/cookieconsent.css';
+{{- end }}
 {{- if site.Params.map }}
 @import 'vendors/leaflet.css';
 {{- end }}

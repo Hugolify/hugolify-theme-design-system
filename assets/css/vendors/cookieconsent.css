@@ -1,0 +1,157 @@
+/* vendors/cookieconsent.css */
+/*
+ * CookieConsent panels, dressed with the design system tokens.
+ *
+ * Imported by main.css only with CookieConsent (cookie_banner.enable and
+ * cookie_banner.cookieconsent.enable). hugolify-theme loads the library's
+ * stylesheet itself (footer/cookie-consent/css.html), in @layer libs as
+ * params.css.libs_layer says (hugo.yaml), outside any layer before
+ * hugolify-theme v2.91.0.
+ *
+ * The colours come from the --cc-* variables, which the library declares on
+ * :root: set on #cc-main, they win in any layer, and a site that changes a
+ * button, modal or switch token changes the panels too. Primary buttons follow
+ * .btn, secondary ones (and the close button) the control buttons, like
+ * .btn-close. Toggles follow [role="switch"]: the library has no border on its
+ * track, so an unchecked one takes --color-neutral instead of the form
+ * background.
+ *
+ * In @layer libs, the library loses to our base styles. It resets its own
+ * elements (all: unset on h2, p, label, input, a), then styles them: the base
+ * rules of css-base for these elements now win over both. The rules after the
+ * variables give back the library's look (cookieconsent.css 3.3.1), for each
+ * property that css-base sets on them, with the nearest semantic token where
+ * the library has a raw value. A rule here beats the library too, whatever its
+ * specificity, so a value the library sets on one of these elements is
+ * written again (.cm__title, .cm__desc, .cc__link).
+ */
+@layer vendors {
+  #cc-main {
+    --cc-bg: var(--modal-color-background);
+    --cc-btn-border-radius: var(--btn-border-radius);
+    --cc-btn-primary-bg: var(--btn-color-background);
+    --cc-btn-primary-border-color: var(--btn-color-border);
+    --cc-btn-primary-color: var(--btn-color-text);
+    --cc-btn-primary-hover-bg: var(--btn-color-background-hover);
+    --cc-btn-primary-hover-border-color: var(--btn-color-border-hover);
+    --cc-btn-primary-hover-color: var(--btn-color-text-hover);
+    --cc-btn-secondary-bg: var(--btn-control-color-background);
+    --cc-btn-secondary-border-color: var(--btn-control-color-border);
+    --cc-btn-secondary-color: var(--btn-control-color-text);
+    --cc-btn-secondary-hover-bg: var(--btn-control-color-background-hover);
+    --cc-btn-secondary-hover-border-color: var(--btn-control-color-border-hover);
+    --cc-btn-secondary-hover-color: var(--btn-control-color-text-hover);
+    --cc-cookie-category-block-bg: var(--color-background-muted);
+    --cc-cookie-category-block-border: var(--color-background-muted);
+    --cc-cookie-category-block-hover-bg: var(--color-background-muted-hover);
+    --cc-cookie-category-block-hover-border: var(--color-background-muted-hover);
+    --cc-cookie-category-expanded-block-bg: transparent;
+    /* The border of an expanded category, despite its name */
+    --cc-cookie-category-expanded-block-hover-bg: var(--modal-color-border);
+    --cc-font-family: var(--font-family-text);
+    --cc-footer-bg: var(--color-background-muted);
+    --cc-footer-border-color: var(--modal-color-border);
+    --cc-footer-color: var(--color-text-muted);
+    --cc-link-color: var(--color-link);
+    --cc-modal-border-radius: var(--modal-radius);
+    --cc-modal-margin: var(--modal-margin);
+    --cc-overlay-bg: var(--modal-backdrop-color);
+    --cc-pm-toggle-border-radius: var(--switch-border-radius);
+    --cc-primary-color: var(--modal-color-text);
+    --cc-secondary-color: var(--color-text-muted);
+    --cc-separator-border-color: var(--modal-color-border);
+    --cc-toggle-off-bg: var(--color-neutral);
+    --cc-toggle-off-knob-bg: var(--switch-thumb-color-checked);
+    --cc-toggle-on-bg: var(--switch-track-color-checked);
+    --cc-toggle-on-knob-bg: var(--switch-thumb-color-checked);
+    /* Necessary cookies, checked and disabled; also the background of the
+       category arrows, so it must stand out from the category hover */
+    --cc-toggle-readonly-bg: var(--color-text-disabled);
+    --cc-toggle-readonly-knob-bg: var(--switch-thumb-color-checked);
+    --cc-toggle-readonly-knob-icon-color: var(--color-text-muted);
+
+    /* Titles: base/headings.css. Their weight is the heading weight of the
+       design system, not the library's 600. */
+    h2 {
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: var(--font-weight-heading);
+      letter-spacing: inherit;
+      line-height: inherit;
+      margin-block: 0;
+      max-width: none;
+      text-transform: inherit;
+    }
+
+    .cm__title {
+      font-size: var(--font-size-heading-03);
+    }
+
+    /* Descriptions: base/typography.css */
+    p {
+      margin-block: 0;
+      max-width: none;
+    }
+
+    .cm__title + .cm__desc {
+      margin-top: var(--spacing-typography);
+    }
+
+    /* Toggle wrappers: base/form.css */
+    label {
+      color: inherit;
+      display: inline;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      padding: 0;
+      text-align: inherit;
+      text-transform: inherit;
+    }
+
+    /* Toggle inputs, a transparent hit area over the toggle icon:
+       base/form-checkbox.css. Its focus ring stays the design system's. */
+    .section__toggle {
+      background-color: transparent;
+      border-radius: var(--cc-pm-toggle-border-radius);
+      box-shadow: none;
+      height: 100%;
+      position: absolute;
+      width: 100%;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    /* Links in the texts: base/link.css. Their focus ring stays the design
+       system's; the external link icon would lower the link in the flex
+       footer of the consent modal. */
+    a {
+      color: inherit;
+      text-decoration-line: none;
+
+      &[target="_blank"]::after {
+        content: none;
+      }
+    }
+
+    .cc__link {
+      color: var(--cc-link-color);
+    }
+
+    a:hover {
+      color: var(--cc-primary-color);
+    }
+
+    /* The library underlines a link on hover by growing its background */
+    @media (prefers-reduced-motion: no-preference) {
+      a {
+        transition:
+          background-size var(--duration-normal) var(--easing),
+          color var(--duration-normal) var(--easing);
+      }
+    }
+  }
+}

@@ -32,7 +32,7 @@ The CSS stack is split across four shared npm packages and a local layer:
 @uncinq/css-base             ← reset, native element styles, layouts       (@layer reset, base, layouts)
 @uncinq/css-components       ← generic UI components                       (@layer components, utilities)
 hugolify-theme-design-system ← hugolify-specific tokens + components       (all layers)
-third-party stylesheets      ← Splide, Leaflet, Tobii, injected at runtime (@layer libs)
+third-party stylesheets      ← Splide, Leaflet, Tobii, CookieConsent, injected at runtime (@layer libs)
 ```
 
 Each layer is strictly additive — no package reaches into a lower layer.
@@ -65,7 +65,9 @@ assets/css/
 │   └── sections/
 │
 ├── vendors/                 ← our overrides OF third-party CSS (@layer vendors)
-│   ├── leaflet.css          ←   the libraries themselves land in @layer libs
+│   ├── cookieconsent.css    ←   the libraries themselves land in @layer libs
+│   ├── leaflet.css
+│   ├── pagefind.css
 │   └── splide.css
 │
 ├── utilities/               ← single-purpose classes (@layer utilities)
@@ -142,6 +144,14 @@ code: dressing a library's markup often means undoing a native element style
 `components`, so a design-system class added to library markup (`.btn` on the
 Pagefind buttons, for instance) keeps its own rules.
 
+CookieConsent is loaded by hugolify-theme, not by our scripts: it imports the
+stylesheet in the layer named by `params.css.libs_layer`, which this module
+sets to `libs` (hugo.yaml). `vendors/cookieconsent.css` sets the library's
+`--cc-*` variables on `#cc-main`, from the button, modal and switch tokens, and
+gives back the library's values to the properties our `base` sets on its
+`h2`, `p`, `label`, `input` and `a`: the library resets these elements itself,
+and `base` wins over that reset.
+
 Three things to keep in mind:
 
 - a layer name that is never declared is appended **last**, stronger than
@@ -173,7 +183,11 @@ Three things to keep in mind:
 @import 'base/fonts.css';
 
 /* Vendors — our overrides; the libraries land in @layer libs at runtime.
-   Each one only with params.map, params.search.enable and params.carousel. */
+   Each one only with CookieConsent on, params.map, params.search.enable and
+   params.carousel. */
+{{- if and site.Params.cookie_banner.enable site.Params.cookie_banner.cookieconsent.enable }}
+@import 'vendors/cookieconsent.css';
+{{- end }}
 {{- if site.Params.map }}
 @import 'vendors/leaflet.css';
 {{- end }}
